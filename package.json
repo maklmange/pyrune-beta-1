@@ -1,0 +1,10 @@
+{
+  "name": "pyrune",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "PYRUNE — لعبة تعلّم Python (تعمل في المتصفح بلا خادم خلفي)",
+  "scripts": {
+    "test": "node tests/miniPython.test.mjs"
+  }
+}

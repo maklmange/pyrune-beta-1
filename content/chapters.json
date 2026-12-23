@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "المحطة المنسية",
+    "title": "Awakening",
+    "description": "استيقظ وتعلّم print والتعليقات والمتغيرات والأنواع والعمليات، ثم واجه THE SENTINEL.",
+    "playable": true
+  },
+  {
+    "id": 2,
+    "name": "الحقول الثنائية",
+    "title": "The Rules of Existence",
+    "description": "تعمّق في المدخلات والشروط (if / elif / else) والمنطق البولي.",
+    "playable": false
+  },
+  {
+    "id": 3,
+    "name": "الطريق المحطم",
+    "title": "The Lost Memories",
+    "description": "أعد بناء المسارات المقطوعة باستخدام الحلقات (for / while) والتكرار.",
+    "playable": false
+  },
+  {
+    "id": 4,
+    "name": "المصنع الأبدي",
+    "title": "The Power of Creation",
+    "description": "ابنِ خوارزمياتك الخاصة باستخدام القوائم والعمليات عليها.",
+    "playable": false
+  },
+  {
+    "id": 5,
+    "name": "الغابة الحية",
+    "title": "The Broken Code",
+    "description": "أتقن معالجة النصوص (Strings) والقواميس (Dictionaries) والمجموعات.",
+    "playable": false
+  },
+  {
+    "id": 6,
+    "name": "الأرشيف الغارق",
+    "title": "The Architect's Legacy",
+    "description": "اكتشف أسرار الدوال (Functions) والمعاملات والقيم المُعادة.",
+    "playable": false
+  },
+  {
+    "id": 7,
+    "name": "مدينة التروس",
+    "title": "The Last Process",
+    "description": "أتقن معالجة الأخطاء (try/except) والملفات والوحدات البرمجية.",
+    "playable": false
+  },
+  {
+    "id": 8,
+    "name": "النواة — THE CORE",
+    "title": "Final Convergence",
+    "description": "اجمع كل ما تعلّمته في البرمجة الكائنية (OOP) لمواجهة NULL وTHE CORE.",
+    "playable": false
+  }
+]

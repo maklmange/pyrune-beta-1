@@ -1,0 +1,408 @@
+{
+  "lamp": {
+    "title": "إيقاظ المصباح",
+    "icon": "editor",
+    "brief": "أضف سطراً يطبع الكلمة WAKE بالضبط. سطر التعليق لن يؤثر في التشغيل.",
+    "starter": {
+      "full": "# هذا المصباح ينتظر إشارة إيقاظ\n# اكتب أمر print تحت هذا السطر\n",
+      "comment": "# هذا المصباح ينتظر إشارة إيقاظ\n",
+      "empty": ""
+    },
+    "check": {
+      "stdout": "WAKE"
+    },
+    "rules": [
+      {
+        "re": "print\\s*\\(",
+        "msg": "استخدم الأمر print(...)."
+      }
+    ],
+    "hints": [
+      "الأمر print يطبع النص على الشاشة. والنص يوضع بين علامتي اقتباس.",
+      "مثال مشابه: print(\"HELLO\")",
+      "اكتب print(\"WAKE\") بحروف كبيرة داخل الاقتباس وأغلق القوس."
+    ],
+    "hard": {
+      "brief": "خزّن الكلمة WAKE في متغير باسم signal ثم اطبع المتغير (بدون كتابة النص داخل print).",
+      "check": {
+        "stdout": "WAKE",
+        "vars": {
+          "signal": {
+            "type": "str"
+          }
+        }
+      },
+      "rules": [
+        {
+          "re": "print\\s*\\(\\s*signal\\s*\\)",
+          "msg": "اطبع المتغير signal نفسه: print(signal)."
+        }
+      ],
+      "hints": [
+        "المتغير يُنشأ بالشكل: اسم = قيمة.",
+        "مثال: color = \"red\" ثم print(color)",
+        "signal = \"WAKE\" في السطر الأول، ثم print(signal)."
+      ]
+    }
+  },
+  "var_forge": {
+    "title": "مصنع المتغيرات — تعريف الهوية",
+    "icon": "editor",
+    "brief": "عرّف متغيرين: hero قيمته النص \"RUNE\"، و power قيمته العدد الصحيح 10. ثم اطبع hero.",
+    "starter": {
+      "full": "# المتغير = اسم يُخزّن قيمة\n# مثال: city = \"AETHER\"\nhero = \npower = \nprint(hero)\n",
+      "comment": "# عرّف hero (str) و power (int) ثم اطبع hero\n",
+      "empty": ""
+    },
+    "check": {
+      "stdout": "RUNE",
+      "vars": {
+        "hero": {
+          "type": "str"
+        },
+        "power": {
+          "type": "int"
+        }
+      }
+    },
+    "rules": [
+      {
+        "re": "print\\s*\\(\\s*hero\\s*\\)",
+        "msg": "اطبع المتغير hero نفسه باستخدام print(hero)."
+      }
+    ],
+    "hints": [
+      "النص يوضع بين علامتي اقتباس، أما الرقم الصحيح فيُكتب بدون اقتباس.",
+      "مثال: player = \"ECHO\" و score = 5",
+      "hero = \"RUNE\"\npower = 10\nprint(hero)"
+    ],
+    "hard": {
+      "brief": "عرّف hero = \"RUNE\" و power = 10 ثم اطبع السطر: RUNE:10 باستخدام f-string.",
+      "check": {
+        "stdout": "RUNE:10",
+        "vars": {
+          "hero": {
+            "type": "str"
+          },
+          "power": {
+            "type": "int"
+          }
+        }
+      },
+      "rules": [
+        {
+          "re": "f[\"']",
+          "msg": "استخدم f-string لدمج المتغيرين."
+        }
+      ],
+      "hints": [
+        "f-string تبدأ بحرف f قبل علامة الاقتباس: f\"{a}:{b}\"",
+        "ضع {hero} و {power} داخل النص.",
+        "print(f\"{hero}:{power}\")"
+      ]
+    }
+  },
+  "var_update": {
+    "title": "تحديث المتغير — إعادة شحن الطاقة",
+    "icon": "editor",
+    "brief": "ابدأ بـ energy = 5 ثم أضف إليها 5 بحيث يصبح قيمتها 10، ثم اطبع energy.",
+    "starter": {
+      "full": "# يمكنك تعديل قيمة متغير موجود!\nenergy = 5\n# زِد قيمة energy بمقدار 5 هنا\n\nprint(energy)\n",
+      "comment": "# ابدأ بـ energy = 5 ثم زِدها بـ 5 واطبعها\n",
+      "empty": ""
+    },
+    "check": {
+      "stdout": "10",
+      "vars": {
+        "energy": {
+          "type": "int"
+        }
+      }
+    },
+    "rules": [
+      {
+        "re": "energy\\s*=\\s*energy\\s*\\+|energy\\s*\\+=",
+        "msg": "حدّث المتغير باستخدام energy = energy + 5 أو energy += 5."
+      }
+    ],
+    "hints": [
+      "في بايثون، اليمين يُحسب أولاً ثم يُخزّن في اليسار.",
+      "مثال: x = x + 3",
+      "اكتب: energy = energy + 5 (أو energy += 5)"
+    ],
+    "hard": {
+      "brief": "ابدأ بـ energy = 4، اضربها في 3، ثم اطرح 2، واطبع energy (الناتج: 10).",
+      "check": {
+        "stdout": "10",
+        "vars": {
+          "energy": {
+            "type": "int"
+          }
+        }
+      },
+      "rules": [
+        {
+          "re": "energy\\s*=",
+          "msg": "حدّث المتغير energy."
+        }
+      ],
+      "hints": [
+        "استخدم * للضرب و - للطرح.",
+        "energy = energy * 3 ثم energy = energy - 2",
+        "الناتج النهائي يجب أن يكون 10."
+      ]
+    }
+  },
+  "type_bridge": {
+    "title": "جسر الأنواع — int و float و bool",
+    "icon": "editor",
+    "brief": "عرّف ثلاثة متغيرات: hp = 100 (int)، و ratio = 0.5 (float)، و alive = True (bool). ثم اطبع نوع hp.",
+    "starter": {
+      "full": "# الأنواع الأساسية في بايثون:\n# int = عدد صحيح | float = عشري | bool = True/False\nhp = \nratio = \nalive = \nprint(type(hp))\n",
+      "comment": "# عرّف hp و ratio و alive ثم اطبع type(hp)\n",
+      "empty": ""
+    },
+    "check": {
+      "stdout": "<class 'int'>",
+      "vars": {
+        "hp": {
+          "type": "int"
+        },
+        "ratio": {
+          "type": "float"
+        },
+        "alive": {
+          "type": "bool"
+        }
+      }
+    },
+    "rules": [
+      {
+        "re": "type\\s*\\(\\s*hp\\s*\\)",
+        "msg": "اطبع نوع hp باستخدام print(type(hp))."
+      }
+    ],
+    "hints": [
+      "القيمة المنطقية True تُكتب بحرف T كبير وبدون علامتي اقتباس.",
+      "ratio = 0.5 نوعها float لأنها تحتوي فاصلة عشرية.",
+      "hp = 100\nratio = 0.5\nalive = True\nprint(type(hp))"
+    ],
+    "hard": {
+      "brief": "عرّف hp (int) و ratio (float) و alive (bool) ثم اطبع type(ratio).",
+      "check": {
+        "stdout": "<class 'float'>",
+        "vars": {
+          "hp": {
+            "type": "int"
+          },
+          "ratio": {
+            "type": "float"
+          },
+          "alive": {
+            "type": "bool"
+          }
+        }
+      },
+      "rules": [
+        {
+          "re": "type\\s*\\(\\s*ratio\\s*\\)",
+          "msg": "استخدم print(type(ratio))."
+        }
+      ],
+      "hints": [
+        "استخدم ratio = 0.5 مثلاً.",
+        "alive = True أو alive = False.",
+        "print(type(ratio)) تطبع <class 'float'>."
+      ]
+    }
+  },
+  "op_reactor": {
+    "title": "مفاعل العمليات — أولوية الحساب",
+    "icon": "editor",
+    "brief": "احسب ناتج: باقي قسمة 15 على 4 زائد 2 أس 3. خزّنه في total ثم اطبعه (المطلوب: 11).",
+    "starter": {
+      "full": "# % = باقي القسمة | ** = الأس | // = قسمة صحيحة\nrem = 15 % 4\npow_val = 2 ** 3\ntotal = \nprint(total)\n",
+      "comment": "# احسب 15 % 4 + 2 ** 3 في total واطبعه\n",
+      "empty": ""
+    },
+    "check": {
+      "stdout": "11",
+      "vars": {
+        "total": {
+          "type": "int"
+        }
+      }
+    },
+    "rules": [
+      {
+        "re": "%",
+        "msg": "استخدم معامل باقي القسمة %."
+      },
+      {
+        "re": "\\*\\*",
+        "msg": "استخدم معامل الأس **."
+      }
+    ],
+    "hints": [
+      "15 % 4 يساوي 3، و 2 ** 3 يساوي 8.",
+      "اجمع الناتجين: total = rem + pow_val (أو total = 15 % 4 + 2 ** 3).",
+      "total = 15 % 4 + 2 ** 3\nprint(total)"
+    ],
+    "hard": {
+      "brief": "باستخدام // و % و **، احسب total = 17 // 3 + 10 % 4 + 2 ** 2 واطبع total (الناتج: 11).",
+      "check": {
+        "stdout": "11",
+        "vars": {
+          "total": {
+            "type": "int"
+          }
+        }
+      },
+      "rules": [
+        {
+          "re": "//",
+          "msg": "استخدم القسمة الصحيحة //."
+        },
+        {
+          "re": "%",
+          "msg": "استخدم باقي القسمة %."
+        },
+        {
+          "re": "\\*\\*",
+          "msg": "استخدم الأس **."
+        }
+      ],
+      "hints": [
+        "17 // 3 = 5 و 10 % 4 = 2 و 2 ** 2 = 4.",
+        "المجموع: 5 + 2 + 4 = 11.",
+        "total = 17 // 3 + 10 % 4 + 2 ** 2\nprint(total)"
+      ]
+    }
+  },
+  "fstring_gate": {
+    "title": "بوابة التنسيق — f-strings",
+    "icon": "editor",
+    "brief": "عرّف name = \"RUNE\" و lvl = 1، ثم اطبع الرسالة: RUNE-LV1 باستخدام f-string.",
+    "starter": {
+      "full": "name = \"RUNE\"\nlvl = 1\n# اطبع RUNE-LV1 باستخدام f\"...\"\n",
+      "comment": "# عرّف name و lvl واطبع RUNE-LV1 بـ f-string\n",
+      "empty": ""
+    },
+    "check": {
+      "stdout": "RUNE-LV1",
+      "vars": {
+        "name": {
+          "type": "str"
+        },
+        "lvl": {
+          "type": "int"
+        }
+      }
+    },
+    "rules": [
+      {
+        "re": "f[\"']",
+        "msg": "استخدم f-string: print(f\"...\")."
+      }
+    ],
+    "hints": [
+      "توضع أسماء المتغيرات داخل أقواس معقوفة { }.",
+      "مثال: print(f\"{name}-{lvl}\")",
+      "اكتب: print(f\"{name}-LV{lvl}\")"
+    ]
+  },
+  "breach_int": {
+    "title": "اختراق الدرع السماوي",
+    "icon": "shield",
+    "brief": "الدرع سماوي = عدد صحيح. عرّف متغيراً اسمه pulse_key قيمته عدد صحيح (int).",
+    "starter": {
+      "full": "# الدرع سماوي: int\npulse_key = ",
+      "comment": "# الدرع سماوي\n",
+      "empty": ""
+    },
+    "check": {
+      "vars": {
+        "pulse_key": {
+          "type": "int"
+        }
+      }
+    },
+    "rules": [],
+    "hints": [
+      "العدد الصحيح رقم بلا فاصلة عشرية ولا اقتباس.",
+      "مثال: lives = 3",
+      "pulse_key = 42"
+    ],
+    "hard": {
+      "brief": "عرّف pulse_key بعدد صحيح ثم اطبع نوعه بـ print(type(pulse_key)).",
+      "check": {
+        "vars": {
+          "pulse_key": {
+            "type": "int"
+          }
+        },
+        "stdout": "<class 'int'>"
+      },
+      "rules": [],
+      "hints": [
+        "type(x) يعيد نوع x.",
+        "print(type(5)) تطبع <class 'int'>",
+        "pulse_key = 42 ثم print(type(pulse_key))"
+      ]
+    }
+  },
+  "breach_str": {
+    "title": "اختراق الدرع الذهبي",
+    "icon": "shield",
+    "brief": "الدرع ذهبي = نص. عرّف المتغير pulse_key بقيمة نصية (str) بين علامتي اقتباس.",
+    "starter": {
+      "full": "# الدرع ذهبي: str\npulse_key = ",
+      "comment": "# الدرع ذهبي\n",
+      "empty": ""
+    },
+    "check": {
+      "vars": {
+        "pulse_key": {
+          "type": "str"
+        }
+      }
+    },
+    "rules": [],
+    "hints": [
+      "النص يُكتب بين علامتي اقتباس \" \"",
+      "مثال: name = \"RUNE\"",
+      "pulse_key = \"hi\""
+    ],
+    "hard": {
+      "brief": "عرّف pulse_key بنص ثم اطبع نوعه بـ print(type(pulse_key)).",
+      "check": {
+        "vars": {
+          "pulse_key": {
+            "type": "str"
+          }
+        },
+        "stdout": "<class 'str'>"
+      },
+      "rules": [],
+      "hints": [
+        "النص بين علامتي اقتباس.",
+        "print(type(\"a\")) تطبع <class 'str'>",
+        "pulse_key = \"hi\" ثم print(type(pulse_key))"
+      ]
+    }
+  },
+  "free": {
+    "title": "ساحة الكود الحرّة",
+    "icon": "editor",
+    "brief": "جرّب أي كود: print والمتغيرات وأنواع البيانات والعمليات الحسابية وf-strings.",
+    "starter": {
+      "full": "# جرّب هنا\nhero = \"RUNE\"\nenergy = 10\nprint(f\"{hero} — الطاقة: {energy}\")\n",
+      "comment": "",
+      "empty": ""
+    },
+    "check": null,
+    "rules": [],
+    "hints": [],
+    "hard": null
+  }
+}

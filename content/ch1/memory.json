@@ -1,0 +1,59 @@
+{
+  "sets": [
+    {
+      "id": "m1",
+      "lines": [
+        "x = 5",
+        "y = 2",
+        "print(x + y)"
+      ]
+    },
+    {
+      "id": "m2",
+      "lines": [
+        "name = \"RUNE\"",
+        "print(name)",
+        "print(type(name))"
+      ]
+    },
+    {
+      "id": "m3",
+      "lines": [
+        "# إشارة",
+        "a = 10",
+        "b = a * 2",
+        "print(b)"
+      ]
+    },
+    {
+      "id": "m4",
+      "lines": [
+        "hp = 3",
+        "hp = hp - 1",
+        "print(hp)",
+        "print(type(hp))"
+      ]
+    },
+    {
+      "id": "m5",
+      "lines": [
+        "pi = 3.14",
+        "r = 2",
+        "area = pi * r",
+        "print(area)",
+        "print(type(area))"
+      ]
+    },
+    {
+      "id": "m6",
+      "lines": [
+        "a = \"AE\"",
+        "b = \"THER\"",
+        "w = a + b",
+        "print(w)",
+        "print(len(w))",
+        "print(type(w))"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cinzel:wght@600;700&display=swap');
+
+:root {
+  --bg-void: #05060f;
+  --cyan: #5ee7ff;
+  --purple: #a78bfa;
+  --pink: #e879f9;
+  --gold: #fbbf24;
+  --ok: #34d399;
+  --white: #f2f7ff;
+  --soft: #c5d1ea;
+  --muted: #8492b4;
+  --panel: rgba(11, 15, 34, 0.9);
+  --border: rgba(130, 165, 225, 0.16);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--white);
+  font-family: 'Cairo', system-ui, sans-serif;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* === أيقونات PYRUNE (SVG) === */
+.pr-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  transition: transform 200ms var(--ease), filter 200ms var(--ease), color 200ms var(--ease);
+}
+
+.pr-icon--glow {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+#mainMenu {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.5dvh, 1.6rem) 1.25rem clamp(1rem, 2.5dvh, 1.5rem);
+  overflow-y: auto;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 64% 52% at 50% 34%, rgba(88, 56, 175, 0.28), transparent 64%),
+    radial-gradient(ellipse 46% 40% at 85% 15%, rgba(94, 231, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse 52% 42% at 15% 88%, rgba(232, 121, 249, 0.11), transparent 62%),
+    linear-gradient(180deg, #05060f 0%, #0d1229 52%, #060412 100%);
+}
+
+/* طبقات الخلفية */
+.bg-grid {
+  position: fixed;
+  inset: -64px;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(130, 165, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 165, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 45%, #000 20%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 45%, #000 20%, transparent 95%);
+  animation: gridDrift 34s linear infinite;
+}
+
+.bg-glow {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  width: min(92vw, 820px);
+  height: min(75vh, 620px);
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 231, 255, 0.15) 0%, rgba(167, 139, 250, 0.11) 42%, transparent 70%);
+  filter: blur(55px);
+  animation: glowPulse 8s ease-in-out infinite alternate;
+}
+
+.ruins {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ruins::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30vh;
+  min-height: 150px;
+  background: linear-gradient(180deg, rgba(18, 24, 52, 0.72), rgba(4, 5, 14, 0.96));
+  clip-path: polygon(
+    0% 100%, 0% 58%, 4% 58%, 5% 32%, 9% 32%, 10% 62%,
+    16% 62%, 18% 20%, 22% 20%, 23% 52%, 29% 52%, 31% 72%,
+    38% 72%, 40% 42%, 43% 42%, 44% 68%, 52% 68%, 54% 30%,
+    57% 30%, 58% 60%, 66% 60%, 68% 45%, 71% 45%, 72% 72%,
+    80% 72%, 82% 34%, 86% 34%, 87% 58%, 94% 58%, 96% 24%,
+    98% 24%, 100% 55%, 100% 100%
+  );
+  opacity: 0.78;
+}
+
+.ruins::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(4, 5, 14, 0.94) 0%, transparent 32%),
+    radial-gradient(ellipse at center, transparent 48%, rgba(3, 4, 12, 0.75) 100%);
+}
+
+/* الجزيئات الضوئية */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  left: var(--x);
+  bottom: -20px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #e2f8ff;
+  box-shadow: 0 0 8px var(--cyan), 0 0 18px var(--purple);
+  opacity: 0;
+  animation: particleFloat var(--dur) var(--delay) infinite linear;
+}
+
+.particle:nth-child(3n) {
+  background: #f5d8ff;
+  box-shadow: 0 0 8px var(--pink), 0 0 16px var(--purple);
+}
+
+/* الشريط العلوي */
+.top-bar {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.save-chip,
+.version-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(12, 17, 38, 0.62);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--muted);
+  backdrop-filter: blur(8px);
+}
+
+.save-chip [data-icon] {
+  display: inline-flex;
+  color: var(--ok);
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.5));
+}
+
+/* المحتوى المتمركز */
+.menu-shell {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.2dvh, 1.4rem);
+  text-align: center;
+}
+
+/* الشعار */
+.brand {
+  animation: fadeDown 750ms var(--ease) both;
+}
+
+.brand-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Cinzel', serif;
+  direction: ltr;
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+  color: var(--cyan);
+  opacity: 0.86;
+  margin-bottom: 0.35rem;
+}
+
+.brand h1 {
+  font-family: 'Cinzel', serif;
+  direction: ltr;
+  font-size: clamp(2.65rem, 8vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  padding-inline-start: 0.24em;
+  background: linear-gradient(180deg, #ffffff 10%, #d4f0ff 56%, #9cb5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(94, 231, 255, 0.38)) drop-shadow(0 0 44px rgba(167, 139, 250, 0.24));
+}
+
+.brand-subtitle {
+  margin-top: 0.45rem;
+  font-size: clamp(0.95rem, 2vw, 1.12rem);
+  font-weight: 500;
+  color: var(--soft);
+  letter-spacing: 0.08em;
+}
+
+.brand-divider {
+  position: relative;
+  width: min(240px, 62vw);
+  height: 1px;
+  margin: 0.65rem auto 0;
+  background: linear-gradient(90deg, transparent, rgba(94, 231, 255, 0.7), transparent);
+}
+
+.brand-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--pink);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 12px var(--pink);
+}
+
+/* مشهد RUNE و ECHO */
+.rune-stage {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rune-glow {
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 231, 255, 0.24), rgba(167, 139, 250, 0.1) 55%, transparent 74%);
+  filter: blur(12px);
+}
+
+.rune-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring-outer {
+  width: 132px;
+  height: 132px;
+  border: 1px dashed rgba(167, 139, 250, 0.34);
+  animation: spin 26s linear infinite reverse;
+}
+
+.ring-inner {
+  width: 98px;
+  height: 98px;
+  border: 1px solid rgba(94, 231, 255, 0.26);
+  animation: spin 18s linear infinite;
+}
+
+.stage-pedestal {
+  position: absolute;
+  bottom: 10px;
+  width: 88px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(94, 231, 255, 0.42), transparent 72%);
+  filter: blur(5px);
+}
+
+#runeCanvas {
+  position: relative;
+  z-index: 2;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+}
+
+/* القائمة */
+.menu-nav {
+  width: min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  animation: fadeUp 820ms var(--ease) 120ms both;
+}
+
+.menu-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.55rem 1.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(12, 17, 38, 0.52), rgba(19, 26, 56, 0.78));
+  color: var(--soft);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: transform 220ms var(--ease), border-color 220ms var(--ease), color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.menu-btn .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  transition: color 200ms var(--ease);
+}
+
+.menu-btn.is-primary .btn-icon {
+  color: var(--purple);
+}
+
+.menu-btn.is-continue:not(:disabled) .btn-icon {
+  color: var(--cyan);
+}
+
+.menu-btn[data-action="credits"] .btn-icon {
+  color: var(--gold);
+}
+
+.menu-btn .btn-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+}
+
+.menu-btn::before,
+.menu-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  transform: translateY(-50%) rotate(45deg) scale(0);
+  opacity: 0;
+  transition: transform 200ms var(--spring), opacity 180ms ease;
+}
+
+.menu-btn::before { right: 14px; }
+.menu-btn::after { left: 14px; }
+
+.menu-btn:hover:not(:disabled),
+.menu-btn:focus-visible:not(:disabled) {
+  color: var(--white);
+  border-color: rgba(94, 231, 255, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 20px rgba(94, 231, 255, 0.16);
+}
+
+.menu-btn:hover:not(:disabled) .btn-icon,
+.menu-btn:focus-visible:not(:disabled) .btn-icon {
+  color: var(--cyan);
+}
+
+.menu-btn:hover:not(:disabled) .pr-icon,
+.menu-btn:focus-visible:not(:disabled) .pr-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 7px currentColor);
+}
+
+.menu-btn:hover:not(:disabled)::before,
+.menu-btn:hover:not(:disabled)::after,
+.menu-btn:focus-visible:not(:disabled)::before,
+.menu-btn:focus-visible:not(:disabled)::after {
+  transform: translateY(-50%) rotate(45deg) scale(1);
+  opacity: 1;
+}
+
+.menu-btn.is-primary {
+  color: var(--white);
+  border-color: rgba(167, 139, 250, 0.42);
+  background: linear-gradient(90deg, rgba(32, 22, 72, 0.72), rgba(58, 38, 120, 0.62));
+}
+
+.menu-btn.is-continue:not(:disabled) {
+  color: var(--white);
+  border-color: rgba(94, 231, 255, 0.48);
+  background: linear-gradient(90deg, rgba(16, 44, 74, 0.72), rgba(28, 72, 112, 0.56));
+}
+
+.menu-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.btn-title { display: block; }
+.btn-sub { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+.menu-btn.is-continue:not(:disabled) .btn-sub { color: var(--cyan); }
+
+/* التذييل */
+.menu-footer {
+  position: relative;
+  z-index: 5;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* نافذة الحوارات */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(3, 5, 14, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.dialog-backdrop[hidden] { display: none; }
+
+.dialog-panel {
+  position: relative;
+  width: min(92vw, 480px);
+  max-height: 82dvh;
+  overflow-y: auto;
+  padding: 1.4rem 1.5rem 1.5rem;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid rgba(94, 231, 255, 0.28);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.7), 0 0 40px rgba(94, 231, 255, 0.12);
+  text-align: right;
+  animation: fadeUp 240ms var(--ease) both;
+}
+
+.dialog-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 18% auto 18%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-head h2 { font-size: 1.25rem; color: var(--cyan); }
+
+.dialog-x {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.dialog-x:hover { border-color: var(--cyan); color: var(--white); }
+
+#dialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+#dialogContent p { color: var(--soft); line-height: 1.85; font-size: 0.94rem; }
+
+#dialogContent button,
+#dialogContent select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 9px;
+  border: 1px solid rgba(94, 231, 255, 0.3);
+  background: rgba(18, 26, 56, 0.85);
+  color: var(--white);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+#dialogContent button {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.dialog-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.88;
+}
+
+#dialogContent button:hover:not(:disabled) {
+  background: var(--cyan);
+  color: #060a18;
+  font-weight: 700;
+}
+
+#dialogContent button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* الحركات */
+@keyframes gridDrift { to { transform: translate(64px, 64px); } }
+@keyframes glowPulse { from { opacity: 0.6; transform: translate(-50%, -50%) scale(0.94); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes particleFloat { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.85; } 85% { opacity: 0.45; } 100% { transform: translateY(-110dvh); opacity: 0; } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-height: 700px) {
+  .rune-stage { width: 112px; height: 112px; }
+  .ring-outer { width: 102px; height: 102px; }
+  .ring-inner { width: 76px; height: 76px; }
+  #runeCanvas { width: 112px; height: 112px; }
+  .menu-btn { min-height: 42px; padding: 0.42rem 1.65rem; font-size: 0.92rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

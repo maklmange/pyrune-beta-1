@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PYRUNE — معاين الأصول</title>
+  <style>
+    body { margin: 0; background: #0a0d20; color: #c5d1ea; font-family: system-ui, sans-serif; text-align: center; }
+    h1 { font-size: 1rem; padding: 12px; margin: 0; }
+    canvas { display: block; margin: 0 auto; max-width: 100%; background: #0d1229; }
+  </style>
+</head>
+<body>
+  <h1>RUNE — كل الحالات</h1>
+  <canvas id="c" width="900" height="260"></canvas>
+  <script type="module">
+    import { drawRune, RUNE_STATES } from "../src/player/rune.js";
+    const cv = document.getElementById("c");
+    const ctx = cv.getContext("2d");
+    function frame(ms) {
+      const t = ms / 1000;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#8492b4";
+      ctx.font = "14px system-ui";
+      ctx.textAlign = "center";
+      RUNE_STATES.forEach((s, i) => {
+        const x = 90 + i * 180;
+        drawRune(ctx, { x, y: 210, scale: 1.8, state: s, t });
+        ctx.fillText(s, x, 245);
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

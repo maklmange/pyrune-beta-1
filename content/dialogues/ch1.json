@@ -1,0 +1,191 @@
+{
+  "speakers": {
+    "NARRATOR": {
+      "label": "الراوي",
+      "color": "#c5d1ea"
+    },
+    "ECHO": {
+      "label": "ECHO",
+      "color": "#fbbf24"
+    },
+    "RUNE": {
+      "label": "RUNE",
+      "color": "#5ee7ff"
+    },
+    "CORE": {
+      "label": "THE CORE",
+      "color": "#f87171"
+    },
+    "SENTINEL": {
+      "label": "THE SENTINEL",
+      "color": "#fb923c"
+    },
+    "NULL": {
+      "label": "NULL",
+      "color": "#e879f9"
+    }
+  },
+  "lines": {
+    "intro_01": {
+      "speaker": "NARRATOR",
+      "audioSrc": "public/assets/audio/intro/intro_01.mp3",
+      "duration": 10.42,
+      "text": "في قديم الزمان... كان هناك عالم يُدعى AETHER. عالم لا يُبنى من حجر... بل من شيفرات والنور.",
+      "draft": false
+    },
+    "intro_02": {
+      "speaker": "NARRATOR",
+      "audioSrc": "public/assets/audio/intro/intro_02.mp3",
+      "duration": 10.63,
+      "text": "صاغه المعماريون الأوائل، ووضعوا في قلبه عقلًا واحدًا يحرس توازن كل شيء: THE CORE.",
+      "draft": false
+    },
+    "intro_03": {
+      "speaker": "NARRATOR",
+      "audioSrc": "public/assets/audio/intro/intro_03.mp3",
+      "duration": 10.27,
+      "text": "لكن الصمت ساد فجأة... ثم اختفى الصناع، وتجمّد القلب الكبير. ومن ظلال الفراغ... بدأ الفساد يزحف.",
+      "draft": false
+    },
+    "intro_04": {
+      "speaker": "NARRATOR",
+      "audioSrc": "public/assets/audio/intro/intro_04.mp3",
+      "duration": 6.86,
+      "text": "سقطت الأبراج، وانطفأت الأنوار... ولم يتبقَ من العالم كله... سوى أصداء.",
+      "draft": false
+    },
+    "intro_05": {
+      "speaker": "NARRATOR",
+      "audioSrc": "public/assets/audio/intro/intro_05.mp3",
+      "duration": 7.3,
+      "text": "والآن... في قاع محطة منسية... تستيقظ شيفرة واحدة لم تنطفئ بعد.",
+      "draft": false
+    },
+    "intro_05_core": {
+      "speaker": "CORE",
+      "audioSrc": "public/assets/audio/intro/intro_05_core.mp3",
+      "duration": 4.9,
+      "text": "رصدتُ إشارةً غير مكتملة... أيقِظوا الكيان.",
+      "draft": false
+    },
+    "echo_01": {
+      "speaker": "ECHO",
+      "audioSrc": "public/assets/audio/ch1/echo/ch1_echo_01.mp3",
+      "duration": 4.96,
+      "text": "وأخيرًا... ظننتُ أن الشيفرة الأخيرة قد انطفأت.",
+      "draft": false
+    },
+    "echo_02": {
+      "speaker": "ECHO",
+      "audioSrc": "public/assets/audio/ch1/echo/ch1_echo_02.mp3",
+      "duration": 5.95,
+      "text": "العالم لا يحتاج سلاحًا فقط... يحتاج من يعيد كتابته.",
+      "draft": false
+    },
+    "echo_03": {
+      "speaker": "ECHO",
+      "audioSrc": "public/assets/audio/ch1/echo/ch1_echo_03.mp3",
+      "duration": 9.55,
+      "text": "استرح قليلًا يا RUNE. الممر القادم محروس... الحارس القديم لا يفرّق بين الصديق والعدو.",
+      "draft": false
+    },
+    "echo_04": {
+      "speaker": "ECHO",
+      "audioSrc": "public/assets/audio/ch1/echo/ch1_echo_04.mp3",
+      "duration": 7.94,
+      "text": "هل ترى تلك الخيوط السوداء؟ إنها تتمدد... نحن نقترب من البوابة.",
+      "draft": false
+    },
+    "echo_05": {
+      "speaker": "ECHO",
+      "audioSrc": "public/assets/audio/ch1/echo/ch1_echo_05.mp3",
+      "duration": 9.19,
+      "text": "يا إلهي... لقد عدنا بالكاد. لم أرَ شيئًا بهذا الثقل من قبل... تدرّب جيدًا قبل أن نعبر البوابة.",
+      "draft": false
+    },
+    "rune_01": {
+      "speaker": "RUNE",
+      "audioSrc": "public/assets/audio/ch1/rune/ch1_rune_01.mp3",
+      "duration": 3.52,
+      "text": "أين... أنا؟",
+      "draft": false
+    },
+    "rune_02": {
+      "speaker": "RUNE",
+      "audioSrc": "public/assets/audio/ch1/rune/ch1_rune_02.mp3",
+      "duration": 4.22,
+      "text": "أنا... أستطيع تغيير هذا العالم.",
+      "draft": false
+    },
+    "rune_03": {
+      "speaker": "RUNE",
+      "audioSrc": "public/assets/audio/ch1/rune/ch1_rune_03.mp3",
+      "duration": 4.63,
+      "text": "NULL... لن أنسى هذا الاسم.",
+      "draft": false
+    },
+    "sentinel_01": {
+      "speaker": "SENTINEL",
+      "audioSrc": "public/assets/audio/ch1/boss/ch1_sentinel_01.mp3",
+      "duration": 11.54,
+      "text": "لقد انتظرتُ طويلًا... لا أريد أن تبتلعني نهاية العالم في الظلام. أرِني قوتك... واجعل هذه المعركة ختامي الشريف.",
+      "draft": false
+    },
+    "sentinel_02": {
+      "speaker": "SENTINEL",
+      "audioSrc": "public/assets/audio/ch1/boss/ch1_sentinel_02.mp3",
+      "duration": 9.07,
+      "text": "القوة وحدها لا تكفي لما بعد البوابة... استخدم عقلك واكسر درعي.",
+      "draft": false
+    },
+    "sentinel_03": {
+      "speaker": "SENTINEL",
+      "audioSrc": "public/assets/audio/ch1/boss/ch1_sentinel_03.mp3",
+      "duration": 10.51,
+      "text": "أخيرًا... استرحت. كن أقوى مما كنتُ عليه... يا RUNE.",
+      "draft": false
+    },
+    "null_01": {
+      "speaker": "NULL",
+      "audioSrc": "public/assets/audio/ch1/null/null_01.mp3",
+      "duration": 13.82,
+      "text": "انظر لنفسك... أنت تموت. يا لك من مثير للشفقة... يا لها من خيبة أمل. كيف تجرؤ على أن تكون ضعيفًا لهذا الحد يا عدوي؟",
+      "draft": false
+    },
+    "null_02": {
+      "speaker": "NULL",
+      "audioSrc": "public/assets/audio/ch1/null/null_02.mp3",
+      "duration": 14.54,
+      "text": "لا يحق لك الموت بعد... لم ينتهِ الأمر بيني وبينك بعد. لذا، حتى لو انتهى الوجود كله، عليك أن تتذكر مصيرك... عليك أن تتذكرني.",
+      "draft": false
+    },
+    "null_03": {
+      "speaker": "NULL",
+      "audioSrc": "public/assets/audio/ch1/null/null_03.mp3",
+      "duration": 14.47,
+      "text": "يمكنك أن تنسى كل شيء آخر... وكل شخص آخر. يمكنك حتى أن تنسى اسمك... لكن إياك أن تنسى اسم NULL، الفساد العظيم.",
+      "draft": false
+    },
+    "null_04": {
+      "speaker": "NULL",
+      "audioSrc": "public/assets/audio/ch1/null/null_04.mp3",
+      "duration": 22.7,
+      "text": "لا بد أن نلتقي أنا وأنت مجددًا. إذًا... تعال وابحث عني في نهاية العالم. تعال وانظر إن كان شخص مثلك قادرًا على قتل NULL. ثم... بعد أن تتعلم المعنى الحقيقي لليأس، عندها سأسمح لك بالموت... يا رون.",
+      "draft": false
+    },
+    "null_05_narrator": {
+      "speaker": "NARRATOR",
+      "audioSrc": "public/assets/audio/ch1/null/null_05_narrator.mp3",
+      "duration": 9.07,
+      "text": "التفت NULL ونظر إلى الأعلى... وكأنه يرى شخصًا لا يستطيع أحد رؤيته، وكأنه يسمع شخصًا لا يستطيع أحد سماعه.",
+      "draft": false
+    },
+    "null_06_core_taunt": {
+      "speaker": "NULL",
+      "audioSrc": "public/assets/audio/ch1/null/null_06_core_taunt.mp3",
+      "duration": 12.79,
+      "text": "هل أنت هناك؟ هل تشاهد؟ إذًا شاهد جيدًا يا THE CORE... دعني أريك كيف يموت الملوك.",
+      "draft": false
+    }
+  }
+}

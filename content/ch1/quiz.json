@@ -1,0 +1,204 @@
+{
+  "questions": [
+    {
+      "id": "q_print1",
+      "tag": "print",
+      "q": "ما الذي يظهر على الشاشة عند تنفيذ هذا الكود؟",
+      "code": "print(\"Hi\")",
+      "options": ["Hi", "\"Hi\"", "print", "خطأ"],
+      "answer": 0,
+      "explain": "print تطبع القيمة بدون علامتي الاقتباس."
+    },
+    {
+      "id": "q_print2",
+      "tag": "print",
+      "q": "أي سطر يطبع الكلمة WAKE بشكل صحيح؟",
+      "options": ["print(\"WAKE\")", "Print(\"WAKE\")", "print(WAKE)", "print \"WAKE\""],
+      "answer": 0,
+      "explain": "الأمر print بحروف صغيرة، والنص بين علامتي اقتباس."
+    },
+    {
+      "id": "q_comment",
+      "tag": "comment",
+      "q": "ماذا يفعل هذا السطر؟",
+      "code": "# مرحباً أيها العالم",
+      "options": ["يطبع مرحباً", "لا يفعل شيئاً — تعليق للبشر", "يسبب خطأ", "يحذف المتغيرات"],
+      "answer": 1,
+      "explain": "كل ما بعد # يتجاهله بايثون."
+    },
+    {
+      "id": "q_type_int",
+      "tag": "type",
+      "q": "ما نوع القيمة 42؟",
+      "options": ["int", "str", "float", "bool"],
+      "answer": 0,
+      "explain": "42 عدد صحيح بدون فاصلة عشرية."
+    },
+    {
+      "id": "q_type_str",
+      "tag": "type",
+      "q": "ما ناتج هذا الكود؟",
+      "code": "print(type(\"42\"))",
+      "options": ["<class 'int'>", "<class 'str'>", "<class 'float'>", "42"],
+      "answer": 1,
+      "explain": "أي شيء بين علامتي اقتباس هو نص str حتى لو كان رقماً."
+    },
+    {
+      "id": "q_type_float",
+      "tag": "type",
+      "q": "ما نوع القيمة 3.14؟",
+      "options": ["int", "str", "float", "bool"],
+      "answer": 2,
+      "explain": "الفاصلة العشرية تجعله float."
+    },
+    {
+      "id": "q_type_bool",
+      "tag": "type",
+      "q": "ما نوع القيمة True؟",
+      "options": ["int", "str", "float", "bool"],
+      "answer": 3,
+      "explain": "True وFalse هما النوع bool."
+    },
+    {
+      "id": "q_var",
+      "tag": "var",
+      "q": "ما ناتج هذا الكود؟",
+      "code": "x = 5\nx = x + 2\nprint(x)",
+      "options": ["5", "7", "2", "x"],
+      "answer": 1,
+      "explain": "x صار 5 ثم زدنا عليه 2 فأصبح 7."
+    },
+    {
+      "id": "q_var2",
+      "tag": "var",
+      "q": "أي سطر يخزّن الرقم 10 في المتغير score؟",
+      "options": ["score = 10", "10 = score", "score == 10", "score : 10"],
+      "answer": 0,
+      "explain": "علامة = تعني «ضع القيمة في المتغير»، أما == فللمقارنة."
+    },
+    {
+      "id": "q_var3",
+      "tag": "var",
+      "q": "أي اسم متغير صحيح في بايثون؟",
+      "options": ["2fast", "my-score", "player_hp", "class"],
+      "answer": 2,
+      "explain": "اسم المتغير لا يبدأ برقم، ولا يحتوي على شرطة -، ولا يكون كلمة محجوزة."
+    },
+    {
+      "id": "q_var4",
+      "tag": "var",
+      "q": "ما ناتج هذا الكود بعد تغيير قيمة المتغير؟",
+      "code": "a = 10\na = 3\nprint(a)",
+      "options": ["10", "3", "13", "خطأ"],
+      "answer": 1,
+      "explain": "تعيين قيمة جديدة يستبدل القيمة القديمة فوراً."
+    },
+    {
+      "id": "q_var5",
+      "tag": "var",
+      "q": "ما ناتج هذا الكود؟",
+      "code": "x = 4\ny = x\nx = 9\nprint(y)",
+      "options": ["9", "4", "13", "x"],
+      "answer": 1,
+      "explain": "y أخذ نسخة من قيمة x القديمة (4) ولم يتغير عندما تغيّر x لاحقاً."
+    },
+    {
+      "id": "q_var6",
+      "tag": "var",
+      "q": "ما معنى السطر score += 5؟",
+      "options": ["score = 5", "score = score + 5", "score == 5", "خطأ"],
+      "answer": 1,
+      "explain": "+= اختصار لإضافة رقم إلى قيمة المتغير الحالية."
+    },
+    {
+      "id": "q_op1",
+      "tag": "op",
+      "q": "ما ناتج 7 // 2 ؟",
+      "options": ["3.5", "3", "4", "1"],
+      "answer": 1,
+      "explain": "// قسمة صحيحة: تُسقط الكسر."
+    },
+    {
+      "id": "q_op2",
+      "tag": "op",
+      "q": "ما ناتج 7 % 2 ؟",
+      "options": ["3", "1", "0", "3.5"],
+      "answer": 1,
+      "explain": "% يعطي الباقي: 7 = 3×2 + 1."
+    },
+    {
+      "id": "q_op3",
+      "tag": "op",
+      "q": "ما ناتج 2 ** 3 ؟",
+      "options": ["6", "5", "8", "9"],
+      "answer": 2,
+      "explain": "** هو الأس: 2×2×2."
+    },
+    {
+      "id": "q_op4",
+      "tag": "op",
+      "q": "ما ناتج هذا الكود؟",
+      "code": "print(\"ab\" * 2)",
+      "options": ["abab", "ab2", "4", "خطأ"],
+      "answer": 0,
+      "explain": "ضرب النص في رقم يكرّره."
+    },
+    {
+      "id": "q_op5",
+      "tag": "op",
+      "q": "ما ناتج 10 / 4 ؟",
+      "options": ["2", "2.5", "3", "2.0"],
+      "answer": 1,
+      "explain": "القسمة العادية / تعطي دائماً float."
+    },
+    {
+      "id": "q_op6",
+      "tag": "op",
+      "q": "ما ناتج 2 + 3 * 4 ؟",
+      "options": ["20", "14", "24", "9"],
+      "answer": 1,
+      "explain": "الضرب له أولوية على الجمع: 3×4 = 12 ثم +2 = 14."
+    },
+    {
+      "id": "q_op7",
+      "tag": "op",
+      "q": "ما ناتج (2 + 3) * 4 ؟",
+      "options": ["20", "14", "24", "12"],
+      "answer": 0,
+      "explain": "الأقواس تُنفَّذ أولاً: 5×4 = 20."
+    },
+    {
+      "id": "q_io",
+      "tag": "io",
+      "q": "ما نوع القيمة التي يعيدها input() دائماً؟",
+      "options": ["int", "str", "float", "bool"],
+      "answer": 1,
+      "explain": "input() يعيد نصاً حتى لو كتب اللاعب رقماً. حوّله بـ int()."
+    },
+    {
+      "id": "q_io2",
+      "tag": "io",
+      "q": "ما ناتج هذا الكود؟",
+      "code": "name = \"RUNE\"\nprint(f\"أنا {name}\")",
+      "options": ["أنا RUNE", "أنا name", "أنا {name}", "خطأ"],
+      "answer": 0,
+      "explain": "f-string تستبدل {name} بقيمة المتغير."
+    },
+    {
+      "id": "q_type_conv",
+      "tag": "type",
+      "q": "كيف نحوّل النص \"25\" إلى عدد صحيح؟",
+      "options": ["int(\"25\")", "str(25)", "to_int(\"25\")", "num(\"25\")"],
+      "answer": 0,
+      "explain": "الدالة int() تحوّل النص الرقمي إلى عدد صحيح."
+    },
+    {
+      "id": "q_bool_case",
+      "tag": "type",
+      "q": "أي سطر يعرّف قيمة منطقية صحيحة في بايثون؟",
+      "options": ["ready = True", "ready = true", "ready = TRUE", "ready = \"True\""],
+      "answer": 0,
+      "explain": "في بايثون تُكتب True و False بأول حرف كبير فقط وبدون اقتباس."
+    }
+  ]
+}

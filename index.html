@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060714" />
+  <title>PYRUNE — أصداء العالم الأخير</title>
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="stylesheet" href="./src/styles/game.css" />
+</head>
+<body>
+  <main id="mainMenu">
+    <!-- طبقات الخلفية والأطلال -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="ruins" aria-hidden="true"></div>
+    <div id="particles" aria-hidden="true"></div>
+
+    <!-- الشريط العلوي الخفيف -->
+    <div class="top-bar">
+      <span class="save-chip" id="saveChip">
+        <span data-icon="save" data-icon-size="14"></span>
+        <span id="saveChipText">حفظ محلي</span>
+      </span>
+      <span class="version-chip">v0.1 Beta</span>
+    </div>
+
+    <!-- المحتوى الرئيسي المتوازن -->
+    <div class="menu-shell">
+      <header class="brand">
+        <p class="brand-kicker">
+          <span data-icon="rune" data-icon-size="14" data-icon-glow></span>
+          <span>AETHER · CORE ONLINE</span>
+        </p>
+        <h1>PYRUNE</h1>
+        <p class="brand-subtitle">أصداء العالم الأخير</p>
+        <div class="brand-divider" aria-hidden="true"></div>
+      </header>
+
+      <!-- مشهد البطل RUNE والرفيق ECHO -->
+      <div class="rune-stage" aria-hidden="true">
+        <div class="rune-ring ring-outer"></div>
+        <div class="rune-ring ring-inner"></div>
+        <div class="rune-glow"></div>
+        <canvas id="runeCanvas" width="180" height="180"></canvas>
+        <div class="stage-pedestal"></div>
+      </div>
+
+      <!-- القائمة الرئيسية -->
+      <nav class="menu-nav" aria-label="القائمة الرئيسية">
+        <button class="menu-btn is-continue" id="continueBtn" data-action="continue" disabled>
+          <span class="btn-icon" data-icon="continue" data-icon-size="18"></span>
+          <span class="btn-text">
+            <span class="btn-title">متابعة الرحلة</span>
+            <span class="btn-sub" id="continueSub">لا توجد رحلة محفوظة</span>
+          </span>
+        </button>
+
+        <button class="menu-btn is-primary" data-action="new-game">
+          <span class="btn-icon" data-icon="play" data-icon-size="18" data-icon-glow></span>
+          <span class="btn-text">
+            <span class="btn-title">رحلة جديدة</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-action="chapters">
+          <span class="btn-icon" data-icon="map" data-icon-size="18"></span>
+          <span class="btn-text">
+            <span class="btn-title">فصول الرحلة</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-action="training">
+          <span class="btn-icon" data-icon="editor" data-icon-size="18"></span>
+          <span class="btn-text">
+            <span class="btn-title">ساحة التدريب</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-action="settings">
+          <span class="btn-icon" data-icon="settings" data-icon-size="18"></span>
+          <span class="btn-text">
+            <span class="btn-title">الإعدادات</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-action="credits">
+          <span class="btn-icon" data-icon="echo" data-icon-size="18"></span>
+          <span class="btn-text">
+            <span class="btn-title">فريق التطوير</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <footer class="menu-footer">
+      عالم ينتظر من يعيد كتابته
+    </footer>
+
+    <!-- نافذة الحوارات الزجاجية -->
+    <div class="dialog-backdrop" id="dialogBackdrop" hidden>
+      <div class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <div class="dialog-head">
+          <h2 id="dialogTitle"></h2>
+          <button class="dialog-x" id="dialogClose" aria-label="إغلاق">
+            <span data-icon="close" data-icon-size="18"></span>
+          </button>
+        </div>
+        <div id="dialogContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== اللعبة (تظهر عند بدء الرحلة) ===== -->
+  <div id="game" hidden>
+    <div id="stage" class="stage">
+      <canvas id="gameCanvas" aria-label="عالم اللعبة"></canvas>
+      <div id="hud"></div>
+      <button id="breachBtn" type="button" class="breach-btn" hidden>
+        <span data-icon="shield" data-icon-size="18" data-icon-glow></span>
+        <span>اختراق الدرع <kbd>B</kbd></span>
+      </button>
+      <button id="cutSkip" type="button" class="cut-skip" hidden>تخطي المشهد ›</button>
+      <div id="fade"></div>
+    </div>
+    <div id="touch" class="touch" aria-label="أزرار التحكم">
+      <div class="touch-group touch-move">
+        <button type="button" class="tbtn" data-key="left" aria-label="يسار"><span data-icon="back" data-icon-size="26"></span></button>
+        <button type="button" class="tbtn" data-key="right" aria-label="يمين"><span class="flip" data-icon="back" data-icon-size="26"></span></button>
+      </div>
+      <button id="interactBtn" type="button" class="tbtn tbtn-interact" data-key="interact" aria-label="تفاعل">
+        <span data-icon="interact" data-icon-size="22"></span><span class="lbl">تفاعل</span>
+      </button>
+      <div class="touch-group touch-act">
+        <button type="button" class="tbtn" data-key="dash" aria-label="اندفاع"><span data-icon="continue" data-icon-size="24"></span></button>
+        <button type="button" class="tbtn" data-key="attack" aria-label="ضربة"><span data-icon="boss" data-icon-size="24"></span></button>
+        <button type="button" class="tbtn tbtn-big" data-key="jump" aria-label="قفز"><span data-icon="jump" data-icon-size="28"></span></button>
+      </div>
+    </div>
+  </div>
+  <div id="modalLayer"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "rounds": [
+    {
+      "id": "b_print",
+      "prompt": "المصباح يحتاج أمراً يطبع WAKE. اختر السطر السليم:",
+      "options": [
+        { "code": "print(\"WAKE\")", "ok": true, "why": "صحيح: print بحروف صغيرة والنص بين اقتباسين وقوس مغلق." },
+        { "code": "Print(\"WAKE\")", "ok": false, "why": "بايثون يفرّق بين الكبيرة والصغيرة: الأمر print وليس Print." },
+        { "code": "print(\"WAKE\"", "ok": false, "why": "القوس الأخير ) ناقص." },
+        { "code": "print(WAKE)", "ok": false, "why": "النص يجب أن يكون بين علامتي اقتباس وإلا اعتُبر اسم متغير." }
+      ]
+    },
+    {
+      "id": "b_var",
+      "prompt": "خزّن الرقم 5 في متغير اسمه age. اختر السطر السليم:",
+      "options": [
+        { "code": "age = 5", "ok": true, "why": "صحيح: اسم المتغير ثم = ثم القيمة." },
+        { "code": "5 = age", "ok": false, "why": "الاسم يكون على اليسار والقيمة على اليمين." },
+        { "code": "age == 5", "ok": false, "why": "== للمقارنة وليس للتخزين." },
+        { "code": "\"age\" = 5", "ok": false, "why": "اسم المتغير لا يوضع بين اقتباسين." }
+      ]
+    },
+    {
+      "id": "b_var_name",
+      "prompt": "أي اسم متغير لا يسبب خطأ في بايثون؟",
+      "options": [
+        { "code": "player_1 = 10", "ok": true, "why": "صحيح: يبدأ بحرف ويستخدم _ بدون مسافات." },
+        { "code": "1player = 10", "ok": false, "why": "اسم المتغير لا يصح أن يبدأ برقم." },
+        { "code": "player 1 = 10", "ok": false, "why": "المسافات ممنوعة داخل اسم المتغير." },
+        { "code": "player-1 = 10", "ok": false, "why": "علامة - تُفهم كعملية طرح." }
+      ]
+    },
+    {
+      "id": "b_update",
+      "prompt": "زِد قيمة المتغير score بمقدار 10:",
+      "options": [
+        { "code": "score = score + 10", "ok": true, "why": "صحيح: يأخذ القيمة القديمة ويضيف 10 ثم يحفظها." },
+        { "code": "score + 10", "ok": false, "why": "يحسب الناتج لكنه لا يحفظه داخل score." },
+        { "code": "score == score + 10", "ok": false, "why": "== للمقارنة فقط." }
+      ]
+    },
+    {
+      "id": "b_comment",
+      "prompt": "اكتب ملاحظة لا ينفّذها بايثون. اختر السطر السليم:",
+      "options": [
+        { "code": "# ملاحظة للبشر", "ok": true, "why": "صحيح: كل ما بعد # يُتجاهل." },
+        { "code": "// ملاحظة للبشر", "ok": false, "why": "// ليست تعليقاً في بايثون." },
+        { "code": "/* ملاحظة للبشر */", "ok": false, "why": "هذا أسلوب لغات أخرى." }
+      ]
+    },
+    {
+      "id": "b_str",
+      "prompt": "عرّف نصاً اسمه name قيمته RUNE. اختر السطر السليم:",
+      "options": [
+        { "code": "name = \"RUNE\"", "ok": true, "why": "صحيح: النص بين علامتي اقتباس." },
+        { "code": "name = RUNE", "ok": false, "why": "بدون اقتباس يظنه بايثون اسم متغير غير معرّف." },
+        { "code": "name = \"RUNE", "ok": false, "why": "علامة الاقتباس الثانية ناقصة." }
+      ]
+    },
+    {
+      "id": "b_bool",
+      "prompt": "عرّف متغيراً منطقياً يشير إلى أن البوابة مفتوحة:",
+      "options": [
+        { "code": "gate_open = True", "ok": true, "why": "صحيح: True بحرف T كبير وبدون اقتباس." },
+        { "code": "gate_open = true", "ok": false, "why": "بايثون يشترط أول حرف كبير: True." },
+        { "code": "gate_open = \"True\"", "ok": false, "why": "بين علامتي اقتباس يصبح نصاً str وليس bool." }
+      ]
+    },
+    {
+      "id": "b_fstring",
+      "prompt": "اطبع قيمة المتغير name داخل نص:",
+      "options": [
+        { "code": "print(f\"Hello {name}\")", "ok": true, "why": "صحيح: حرف f قبل الاقتباس يستبدل {name} بقيمته." },
+        { "code": "print(\"Hello {name}\")", "ok": false, "why": "بدون حرف f سيطبع {name} حرفياً." },
+        { "code": "print(f\"Hello name\")", "ok": false, "why": "ينقص الأقواس المعقوفة حول name." }
+      ]
+    },
+    {
+      "id": "b_op",
+      "prompt": "أي سطر يطبع ناتج جمع 2 و3؟",
+      "options": [
+        { "code": "print(2 + 3)", "ok": true, "why": "صحيح." },
+        { "code": "print(\"2 + 3\")", "ok": false, "why": "هذا يطبع النص كما هو: 2 + 3." },
+        { "code": "print 2 + 3", "ok": false, "why": "print تحتاج أقواساً." }
+      ]
+    },
+    {
+      "id": "b_type",
+      "prompt": "أي سطر يطبع نوع الرقم 7؟",
+      "options": [
+        { "code": "print(type(7))", "ok": true, "why": "صحيح." },
+        { "code": "print(7.type)", "ok": false, "why": "هذه ليست طريقة بايثون." },
+        { "code": "type(print(7))", "ok": false, "why": "ترتيب الأوامر معكوس." }
+      ]
+    }
+  ]
+}
